@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SendGrid · Es momento de renovar tu subsidio monetario 🎒</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;color:#1a1a2e}
+header{background:linear-gradient(135deg,#1b1b2f,#162447,#1f4068);color:#fff;padding:20px 36px;display:flex;align-items:center;gap:14px;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.logo{width:42px;height:42px;background:#1EB8FF;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:900;color:#fff}
+header h1{font-size:1.35rem;font-weight:700}
+header p{font-size:.8rem;color:#90cdf4;margin-top:3px}
+main{padding:24px 36px 36px;max-width:1400px;margin:0 auto}
+.meta-bar{background:#fff;border-radius:12px;padding:14px 22px;margin-bottom:22px;display:flex;gap:28px;flex-wrap:wrap;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:.83rem}
+.meta-item{display:flex;flex-direction:column;gap:2px}
+.meta-label{color:#a0aec0;font-size:.72rem;text-transform:uppercase;letter-spacing:.6px}
+.meta-value{color:#2d3748;font-weight:600}
+.kpi-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:22px}
+.kpi{background:#fff;border-radius:14px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-top:4px solid;display:flex;flex-direction:column;gap:4px}
+.kpi.sent{border-color:#4361ee}.kpi.delivered{border-color:#06d6a0}.kpi.opened{border-color:#f9c74f}.kpi.clicked{border-color:#1EB8FF}.kpi.deferred{border-color:#e94560}
+.kpi-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.7px;color:#718096;font-weight:600}
+.kpi-value{font-size:1.9rem;font-weight:800;line-height:1.1}
+.kpi.sent .kpi-value{color:#4361ee}.kpi.delivered .kpi-value{color:#06d6a0}.kpi.opened .kpi-value{color:#d69e2e}.kpi.clicked .kpi-value{color:#1EB8FF}.kpi.deferred .kpi-value{color:#e94560}
+.kpi-rate{font-size:.78rem;color:#a0aec0}
+.row{display:grid;gap:18px;margin-bottom:18px}
+.row.col-3-1{grid-template-columns:3fr 1fr}.row.col-1-1{grid-template-columns:1fr 1fr}
+.card{background:#fff;border-radius:14px;padding:22px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card-title{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#4a5568;margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.chart-wrap{position:relative}
+.h220{height:220px}.h280{height:280px}
+.funnel{display:flex;flex-direction:column;gap:10px;justify-content:center;height:100%}
+.funnel-step{display:flex;align-items:center;gap:12px;background:#f7fafc;border-radius:10px;padding:12px 16px}
+.funnel-bar-wrap{flex:1;background:#e2e8f0;border-radius:99px;height:10px;overflow:hidden}
+.funnel-bar{height:100%;border-radius:99px}
+.funnel-label{font-size:.8rem;color:#4a5568;font-weight:600;width:90px;flex-shrink:0}
+.funnel-count{font-size:.82rem;font-weight:700;width:54px;text-align:right;flex-shrink:0}
+.funnel-pct{font-size:.75rem;color:#a0aec0;width:42px;text-align:right;flex-shrink:0}
+#email-table{width:100%;border-collapse:collapse;font-size:.82rem}
+#email-table thead tr{background:#f7fafc}
+#email-table th{padding:9px 13px;text-align:left;font-weight:700;color:#4a5568;font-size:.72rem;text-transform:uppercase;letter-spacing:.5px;border-bottom:2px solid #e2e8f0;position:sticky;top:0;background:#f7fafc;z-index:1}
+#email-table td{padding:9px 13px;border-bottom:1px solid #f0f2f5;color:#2d3748}
+#email-table tbody tr:hover{background:#faf5ff}
+.si{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:1rem;font-weight:700}
+.no{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#f1f5f9;color:#cbd5e1;font-size:.85rem;font-weight:700}
+.table-wrap{overflow-x:auto;max-height:420px;overflow-y:auto}
+footer{text-align:center;padding:16px;font-size:.75rem;color:#a0aec0}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SG</div>
+  <div><h1>SendGrid · Tablero de Campaña</h1><p>"Es momento de renovar tu subsidio monetario 🎒"</p></div>
+</header>
+<main>
+  <div class="meta-bar">
+    <div class="meta-item"><span class="meta-label">Plantilla</span><span class="meta-value">d-fab34bb0f38f46bb9e5443b2b5bc7578</span></div>
+    <div class="meta-item"><span class="meta-label">Asunto</span><span class="meta-value">Es momento de renovar tu subsidio monetario 🎒</span></div>
+    <div class="meta-item"><span class="meta-label">Remitente</span><span class="meta-value">talento@wimbu.co</span></div>
+    <div class="meta-item"><span class="meta-label">Período</span><span class="meta-value">2026-04-10 → 2026-04-15</span></div>
+  </div>
+  <div class="kpi-grid">
+    <div class="kpi sent"><div class="kpi-label">Enviados</div><div class="kpi-value">29</div><div class="kpi-rate">emails únicos</div></div>
+    <div class="kpi delivered"><div class="kpi-label">Entregados</div><div class="kpi-value">26</div><div class="kpi-rate">Tasa: 89.7%</div></div>
+    <div class="kpi opened"><div class="kpi-label">Aperturas únicas</div><div class="kpi-value">17</div><div class="kpi-rate">Tasa: 58.6%</div></div>
+    <div class="kpi clicked"><div class="kpi-label">Clics únicos</div><div class="kpi-value">0</div><div class="kpi-rate">Tasa: 0.0%</div></div>
+    <div class="kpi deferred"><div class="kpi-label">Diferidos</div><div class="kpi-value">4</div><div class="kpi-rate">1 emails</div></div>
+  </div>
+  <div class="row col-3-1">
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#1EB8FF"></span>Actividad por hora</div>
+      <div class="chart-wrap h280"><canvas id="chartTimeline"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#4361ee"></span>Embudo de conversión</div>
+      <div class="funnel"><div class="funnel-step"><span class="funnel-label">Enviados</span><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:100%;background:#4361ee"></div></div><span class="funnel-count">29</span><span class="funnel-pct"></span></div><div class="funnel-step"><span class="funnel-label">Entregados</span><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:90%;background:#06d6a0"></div></div><span class="funnel-count">26</span><span class="funnel-pct">90%</span></div><div class="funnel-step"><span class="funnel-label">Abiertos</span><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:59%;background:#f9c74f"></div></div><span class="funnel-count">17</span><span class="funnel-pct">59%</span></div><div class="funnel-step"><span class="funnel-label">Clics</span><div class="funnel-bar-wrap"><div class="funnel-bar" style="width:0%;background:#1EB8FF"></div></div><span class="funnel-count">0</span><span class="funnel-pct">0%</span></div></div>
+    </div>
+  </div>
+  <div class="row col-1-1">
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#f9c74f"></span>Distribución de eventos</div>
+      <div class="chart-wrap h220"><canvas id="chartDonut"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#06d6a0"></span>Aperturas y clics por día</div>
+      <div class="chart-wrap h220"><canvas id="chartDays"></canvas></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:18px">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px">
+      <div class="card-title" style="margin-bottom:0"><span class="dot" style="background:#7209b7"></span>Eventos por correo</div>
+      <div style="position:relative;min-width:300px" id="ac-wrap">
+        <input id="email-search-input" type="text" autocomplete="off" placeholder="Buscar correo..." style="width:100%;padding:9px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:.85rem;outline:none;color:#2d3748"/>
+        <ul id="ac-list" style="display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1.5px solid #e2e8f0;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.1);max-height:220px;overflow-y:auto;z-index:999;list-style:none;padding:4px 0"></ul>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="email-table">
+        <thead><tr>
+          <th>Correo</th>
+          <th style="text-align:center">Procesado</th>
+          <th style="text-align:center">Entregado</th>
+          <th style="text-align:center">Abierto</th>
+          <th style="text-align:center">Clic</th>
+          <th style="text-align:center">Diferido</th>
+          <th style="text-align:center">Rebote</th>
+          <th style="text-align:center">Spam</th>
+        </tr></thead>
+        <tbody id="email-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+<footer>Template: d-fab34bb0f38f46bb9e5443b2b5bc7578 · 2026-04-10 → 2026-04-15 · Generado 16/4/2026</footer>
+<script>
+const YELLOW='#f9c74f',BLUE2='#1EB8FF';
+const RAW_MATRIX={"luisintegromat@gmail.com":["processed","delivered","open"],"diego.mendoza@wimbu.com":["processed","deferred","bounce"],"daniela.rubio@linktic.com":["processed","delivered","open"],"maria.pertuz@linktic.com":["bounce","processed"],"juan.chimonja@actoreselectorales.com":["processed","delivered","open"],"juan.morales@wimbu.co":["processed","delivered"],"kevin.guerrero@wimbu.co":["processed","delivered"],"andres.ramirez@wimbu.co":["processed","delivered"],"yostin.camacho@wimbu.co":["processed","delivered","open"],"juan.guzman@wimbu.co":["processed","delivered","open"],"dahiana.pena@wimbu.co":["processed","delivered"],"victor.camelo@linktic.com":["processed","delivered","open"],"paola.arrubla@wimbu.co":["processed","delivered"],"juanecheverry@hotmail.com":["processed","delivered"],"edwin.bautista@wimbu.co":["processed","delivered","open"],"jhonatan.rojas@wimbu.co":["processed","delivered"],"laura.lozano@actoreselectorales.com":["processed","delivered","open"],"juan.moreno@linktic.com":["processed","delivered","open"],"michael.marin@wimbu.co":["processed","delivered","open"],"jair.vargas@wimbu.co":["processed","delivered"],"laura.lara@linktic.com":["delivered","processed","open"],"reyes.santana@wimbu.co":["processed","delivered","open"],"julian.portilla@actoreselectorales.com":["processed","delivered"],"santiago.beltran@wimbu.co":["processed","delivered","open"],"einer.vanegas@wimbu.co":["processed","delivered","open"],"daniel.hernandez@wimbu.co":["delivered","processed","open"],"anibal.quiroz@linktic.com":["processed","bounce"],"luis.zambrano@wimbu.co":["processed","delivered","open"],"vladimir.silva@wimbu.co":["processed","delivered","open"]};
+const COLS=['processed','delivered','open','click','deferred','bounce','spamreport'];
+const emails=Object.keys(RAW_MATRIX).sort();
+function si(){return '<span class="si">✓</span>';}
+function no(){return '<span class="no">–</span>';}
+function renderTable(filter){
+  const tbody=document.getElementById('email-tbody');
+  const entries=filter?(RAW_MATRIX[filter]?[[filter,RAW_MATRIX[filter]]]:[]): Object.entries(RAW_MATRIX).sort(([a],[b])=>a.localeCompare(b));
+  tbody.innerHTML=entries.map(([email,evts])=>'<tr><td style="font-weight:500;font-size:.81rem">'+email+'</td>'+COLS.map(c=>'<td style="text-align:center">'+(evts.includes(c)?si():no())+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="8" style="text-align:center;color:#a0aec0;padding:20px">Sin resultados</td></tr>';
+}
+const inp=document.getElementById('email-search-input');
+const list=document.getElementById('ac-list');
+function buildList(q){
+  q=(q||'').toLowerCase();
+  const m=q?emails.filter(e=>e.includes(q)):emails;
+  list.innerHTML='';
+  const la=document.createElement('li');la.textContent='Todos ('+emails.length+')';la.style.cssText='padding:8px 14px;font-size:.84rem;cursor:pointer;color:#a0aec0;font-style:italic;border-bottom:1px solid #f0f2f5';la.onmousedown=()=>{inp.value='';list.style.display='none';renderTable('');};list.appendChild(la);
+  m.slice(0,80).forEach(email=>{const li=document.createElement('li');li.style.cssText='padding:8px 14px;font-size:.84rem;cursor:pointer;color:#2d3748';li.textContent=email;li.onmouseover=()=>li.style.background='#f3e8ff';li.onmouseout=()=>li.style.background='';li.onmousedown=()=>{inp.value=email;list.style.display='none';renderTable(email);};list.appendChild(li);});
+  list.style.display='block';
+}
+inp.addEventListener('focus',()=>buildList(inp.value));
+inp.addEventListener('input',()=>buildList(inp.value));
+inp.addEventListener('blur',()=>setTimeout(()=>list.style.display='none',150));
+document.addEventListener('click',e=>{if(!document.getElementById('ac-wrap').contains(e.target))list.style.display='none';});
+renderTable('');
+new Chart(document.getElementById('chartTimeline'),{type:'line',data:{labels:["04-10 16","04-10 17","04-10 18","04-10 19","04-10 21","04-11 15","04-11 17","04-13 19","04-13 20","04-15 00"],datasets:[{label:'Aperturas',data:[3,8,9,10,1,1,1,2,2,1],borderColor:YELLOW,backgroundColor:YELLOW+'33',fill:true,tension:.4,pointRadius:2,borderWidth:2},{label:'Clics',data:[0,0,0,0,0,0,0,0,0,0],borderColor:BLUE2,backgroundColor:BLUE2+'22',fill:true,tension:.4,pointRadius:2,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{font:{size:11},padding:12}}},scales:{y:{grid:{color:'#f0f2f5'}},x:{grid:{display:false},ticks:{font:{size:9},maxTicksLimit:18,maxRotation:45}}}}});
+new Chart(document.getElementById('chartDonut'),{type:'doughnut',data:{labels:["processed","delivered","open","bounce","deferred"],datasets:[{data:[29,26,38,3,4],backgroundColor:['#4361ee','#06d6a0','#f9c74f','#1EB8FF','#e94560','#7209b7'],borderWidth:3,borderColor:'#fff',hoverOffset:8}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'right',labels:{font:{size:11},padding:12}},tooltip:{callbacks:{label:ctx=>{const t=ctx.dataset.data.reduce((a,b)=>a+b,0);return ' '+ctx.label+': '+ctx.parsed.toLocaleString('es-CO')+' ('+(ctx.parsed/t*100).toFixed(1)+'%)';}}}}}})
+new Chart(document.getElementById('chartDays'),{type:'bar',data:{labels:["04-10","04-11","04-13","04-15"],datasets:[{label:'Aperturas',data:[31,2,4,1],backgroundColor:YELLOW+'cc',borderColor:YELLOW,borderWidth:2,borderRadius:5},{label:'Clics',data:[0,0,0,0],backgroundColor:BLUE2+'cc',borderColor:BLUE2,borderWidth:2,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{position:'top',labels:{font:{size:11},padding:12}}},scales:{y:{grid:{color:'#f0f2f5'}},x:{grid:{display:false}}}}});
+</script>
+</body>
+</html>
